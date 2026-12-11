@@ -1,0 +1,4 @@
+role,members,n_models_any,n_models_multiple,required
+1,"nLi, nTa, nF, nCl",2,2,True
+2,nCa,2,0,True
+3,nBr,2,0,True

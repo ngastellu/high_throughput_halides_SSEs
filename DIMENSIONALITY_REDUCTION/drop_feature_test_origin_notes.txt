@@ -1,0 +1,41 @@
+Drop-feature test figure -- data exported from `drop_feature_test.py`.
+
+Data file: drop_feature_test_origin.csv
+Feature type: mixed (10 top models with 7 features each)
+Mean LOO log-loss of the full top models: 0.202
+
+Figure: horizontal bar chart, one bar per feature.
+    X = mean_delta_logloss          (bar length)
+
+    Y = y_position                  (1 = bottom bar, 10 = top bar; rows are already sorted by
+                                     decreasing bar length, so rank 1 is the top bar)
+
+    X error bars = err_minus (minus direction), err_plus (plus direction)
+                                    -- these are LENGTHS from the end of the bar, which is what
+                                       Origin's "Asymmetric Error Bars" expects. The absolute CI
+                                       bounds are in ci_lo/ci_hi if needed instead.
+
+    Tick labels  = the `feature` column (in Origin: double-click the Y axis -> Tick Labels ->
+                   Type = "Text from dataset" -> pick the `feature` column)
+
+    A vertical line is drawn at X = 0 (black, 0.8 pt).
+
+Styling of the original matplotlib figure:
+    bar colour   #EC1557
+    error bars   black, cap size 3
+    X axis label "Increase in LOO log-loss when dropped"
+    figure size  8 x 6 in, 300 dpi, LaTeX fonts
+
+Origin, step by step:
+    1. Import drop_feature_test_origin.csv (File > Import > Single ASCII, comma delimiter).
+
+    2. Set the column plot designations: y_position = X, mean_delta_logloss = Y,
+       err_minus = yErr (minus), err_plus = yErr (plus).
+       (Origin's bar-chart axes are swapped relative to the plot's orientation: the category column
+       is the X designation even though the bars run horizontally.)
+
+    3. Select those columns and use Plot > Bar, Pie, Area > Bar (horizontal bars).
+
+    4. Set the Y tick labels to the `feature` column as described above.
+
+    5. Add a vertical reference line at X = 0 (Axis dialog > Reference Lines).

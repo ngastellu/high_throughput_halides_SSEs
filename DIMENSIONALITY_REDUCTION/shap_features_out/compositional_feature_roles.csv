@@ -1,0 +1,7 @@
+feature_name,feature_index,role,n_models
+nLi,0,1,2
+nTa,10,1,2
+nF,1,1,1
+nCl,2,1,1
+nCa,7,2,2
+nBr,3,3,2

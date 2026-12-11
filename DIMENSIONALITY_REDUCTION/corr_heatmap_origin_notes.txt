@@ -1,0 +1,112 @@
+Feature correlation heatmap (`corr_heatmap.png`) -- data exported from `shap_feature_roles.py`.
+
+Data files: corr_heatmap_origin.csv         (one row per heatmap cell; the colours live here)
+            corr_heatmap_origin_matrix.csv  (the same correlations as a square matrix, for Origin's heatmap tools)
+
+Feature type: mixed (10 top models with 7 features each)
+
+Heatmap size: 21 x 21 features (every feature used by at least one top model)
+
+Roles: correlation clusters, average linkage on 1 - |corr|, cut at |corr| >= 0.6
+
+--------------------------------------------------------------------------------------------------
+COLUMNS OF corr_heatmap_origin.csv
+--------------------------------------------------------------------------------------------------
+row, col        1-based position of the cell in the figure. row 1 is the TOP row and col 1 is the
+                LEFTMOST column, i.e. they read like the picture, not like a plot with an upward Y
+                axis. The matrix is symmetric, so the full square is exported (both triangles).
+
+feature_row     name of the feature on the Y axis for this cell (row `row`).
+
+feature_col     name of the feature on the X axis for this cell (column `col`).
+
+corr            the Pearson correlation corr(x_j, x_j') between the two features, over the 176
+                materials. This is the number the colour encodes. Diagonal cells are exactly 1.
+
+abs_corr        |corr|. Not plotted: the clustering that sets the row/column order is based on it,
+                while the COLOUR is based on the signed `corr`.
+
+color_hex       the colour of the cell in the current figure, as a hex code: `corr` mapped through
+                matplotlib's "RdBu_r" colormap with the scale fixed to [-1, 1]. Fixing the
+                scale is what makes 0 the pale midpoint; if you let Origin autoscale its own colormap
+                to the data range instead, the colours will NOT match.
+
+role_row        the role (correlation cluster) that `feature_row` belongs to. Same number = same role.
+role_col        same, for `feature_col`.
+
+in_role_block   TRUE for the cells inside one of the pink outlined squares, i.e. role_row == role_col
+                AND that role has more than one member. Single-feature roles are not outlined.
+
+--------------------------------------------------------------------------------------------------
+PLOTTED ORDER (row 1 -> row 21, and identically col 1 -> col 21)
+--------------------------------------------------------------------------------------------------
+   1  AFC    role 2   (single-feature role, not outlined)
+   2  RBI    role 1
+   3  RNC    role 1
+   4  SDLC   role 5   (single-feature role, not outlined)
+   5  LLB    role 3
+   6  PF     role 3
+   7  LBI    role 4
+   8  ENS    role 4
+   9  SLPE   role 4
+  10  AASD   role 4
+  11  LASD   role 4
+  12  AAV    role 4
+  13  LNC    role 4
+  14  nZr    role 9   (single-feature role, not outlined)
+  15  nLi    role 6
+  16  nCa    role 6
+  17  nTi    role 8   (single-feature role, not outlined)
+  18  nF     role 7
+  19  nCl    role 7
+  20  nBr    role 10   (single-feature role, not outlined)
+  21  nIn    role 11   (single-feature role, not outlined)
+--------------------------------------------------------------------------------------------------
+PINK OUTLINED BLOCKS (1-based, inclusive positions along both axes)
+--------------------------------------------------------------------------------------------------
+rows/cols 2-3  (RBI, RNC)
+rows/cols 5-6  (LLB, PF)
+rows/cols 7-13  (LBI, ENS, SLPE, AASD, LASD, AAV, LNC)
+rows/cols 15-16  (nLi, nCa)
+rows/cols 18-19  (nF, nCl)
+--------------------------------------------------------------------------------------------------
+STYLING OF THE CURRENT FIGURE
+--------------------------------------------------------------------------------------------------
+colormap           RdBu_r, fixed to [-1, 1] (see `color_hex` above)
+colorbar label     corr(x_j, x_j')   [LaTeX: $\mathrm{corr}(x_j, x_{j'})$], font size 30
+tick labels        the feature names, font size 25, X labels rotated 90 degrees, no tick marks
+role outlines      #EC1557, line width 3.0, drawn around each block listed above
+role separators    white lines, width 2.5, drawn on the boundaries between those blocks
+axes               no frame/spines
+figure size        12.72 x 8.22 in, 300 dpi, LaTeX fonts
+
+--------------------------------------------------------------------------------------------------
+HOW TO REBUILD IT IN ORIGIN
+--------------------------------------------------------------------------------------------------
+The short way, using corr_heatmap_origin_matrix.csv:
+
+ 1. File > Import > Single ASCII, pick corr_heatmap_origin_matrix.csv, comma delimiter. The first column holds the
+    feature names and the first row is the header; set "Number of Subheader Lines" so the feature
+    names are read as the column LABELS rather than as data.
+
+ 2. Select only the 21 x 21 numeric cells, then Worksheet > Convert to Matrix > Direct. In the
+    dialog set "Data Format" to "Data Without X and Y" -- the rows and columns are already in the
+    plotted order, so no sorting or gridding is needed.
+
+ 3. With the matrix selected: Plot > Contour > Heat Map.
+
+ 4. Double-click the plot > Colormap tab. Set the level range from -1 to 1 (NOT
+    autoscaled) and load a red-blue diverging palette reversed so that -1 is blue and +1 is dark red.
+    Turn "Labels" off. If the exact colours matter, build the palette from the `color_hex` column of
+    corr_heatmap_origin.csv instead -- those are the values the current figure uses.
+
+ 5. Axis tick labels: use the feature names from the PLOTTED ORDER table above (X axis rotated 90
+    degrees). Make sure the Y axis runs TOP to BOTTOM, so row 1 (AFC) is at the top.
+
+ 6. Draw the role outlines by hand: add a rectangle (Tools > Rectangle) over each block in the PINK
+    OUTLINED BLOCKS table, no fill, border #EC1557, width 3. Add white separator lines on the
+    block boundaries if you want the gaps of the original.
+
+If you would rather drive Origin from the cell list in corr_heatmap_origin.csv: set `col` as X, `row` as Y and `corr`
+as Z, then Worksheet > Convert to Matrix > XYZ Gridding (the grid is already regular). Everything
+else is the same. Remember to reverse the Y axis so row 1 ends up at the top.

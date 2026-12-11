@@ -1,0 +1,70 @@
+#!/bin/bash
+#SBATCH --mail-type NONE
+#SBATCH --output slurm_outputs/##SLURM_FOLDER_NAME##/##LEVEL##-##TYPE_CALC##-from_##STT_FROM_WHERE##/##LEVEL##-##TYPE_CALC##-##CPU_OR_GPU##-batch_ID-%a
+#SBATCH --partition ##PARTITION##
+#SBATCH --job-name ##LEVEL##-##TYPE_CALC##
+#SBATCH -N 1
+#SBATCH -n 36
+#SBATCH --array 0-19
+#SBATCH --exclusive
+
+script_name="run_amd.slurm"
+script_version="1.0.0"
+signal_handler() {
+	pkill --parent "${$}"
+}
+
+trap signal_handler TERM
+
+
+#Execution
+dft_dir=$1
+cd ${dft_dir}
+echo ${dft_dir}
+
+full_mat_list=($(ls -d mat_id*))
+nmats=1000
+njobs=$SLURM_ARRAY_TASK_COUNT
+njobs_per_batch=$(( $nmats / $njobs ))
+echo "njobs_per_batch = $njobs_per_batch"
+
+ibatch=$SLURM_ARRAY_TASK_ID
+start=$(( $ibatch * $njobs_per_batch ))
+end=$(( (1+$ibatch) * $njobs_per_batch ))
+echo "start = $start"
+echo "end = $end"
+
+for ((n=$start ; n<$end ; n++ ))  ; do
+    mat=${full_mat_list[$n]}
+    echo "$n --> ${full_mat_list[$n]}"
+	cd $mat
+	
+    ## Check if job already ran successfully
+    success_string='FREE ENERGIE OF THE ION-ELECTRON SYSTEM'
+    grep "$success_string" OUTCAR
+    rc=$? # return code of grep
+
+    if [[ $rc == 0 ]]; then
+        echo "$mat already ran successfully."
+        cd ${dft_dir}
+        continue
+    else 
+        echo "Running $mat..."
+    fi
+
+
+
+	## run VASP-DFT
+	srun --mpi=pmi2 -N ${SLURM_NNODES} -n ${SLURM_NTASKS} apptainer run -B /etc/ssh -B /gpfs -B /mnt/automountdir/gpfs -B /usr/bin/sinfo -B /usr/bin/squeue -B /usr/bin/sbatch -B /usr/lib64/slurm/  -B /usr/lib64/libmunge.so.2 -B /run /gpfs/groups/gc098/gen3-modelisation/jobflowremote/src/deps/vasp_6.4.3/vasp_6.4.3.sif vasp_std
+
+	if [ $? -ne 0 ]; then
+	    echo "srun for $mat failed. Exiting."
+	    exit 1
+	fi
+
+	cd ${dft_dir}
+done
+
+
+
+exit

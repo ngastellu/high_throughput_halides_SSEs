@@ -1,0 +1,19 @@
+role,members,n_models_any,n_models_multiple,required
+16,nCa,124,0,True
+13,"nCl, nF",124,5,True
+8,"LBI, SLPE, AASD, ENS, LNC, AAV, VPA, LASD, LLSD, SDLI, SNC",106,33,False
+7,"PF, LLB, SPF",76,5,False
+5,"RNC, RBI, SBI",74,13,False
+2,nIn,72,0,False
+9,SDLC,68,0,False
+12,"nLi, nTa",64,13,False
+3,nBr,62,0,False
+11,nZr,59,0,False
+6,AFC,32,0,False
+10,nTi,28,0,False
+14,nSi,8,0,False
+4,nO,7,0,False
+18,nBi,6,0,False
+15,nY,5,0,False
+1,nAl,5,0,False
+17,nZn,2,0,False

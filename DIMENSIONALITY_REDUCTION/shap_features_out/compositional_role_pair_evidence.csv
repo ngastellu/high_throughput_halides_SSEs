@@ -1,0 +1,16 @@
+feature_a,feature_b,same_role,abs_corr,only_a,only_b,both,neither,both_expected,exclusivity_pvalue,cooccurrence_pvalue,n_direct_swaps,swap_concordance,swap_shap_std,swap_logit_diff_std,verdict
+nF,nCl,True,0.9948707635838452,1,1,0,0,0.5,0.5,1.0,1,0.9945323155783095,2.7624823407649632,0.13175358351294955,inconclusive
+nLi,nTa,True,0.7460323298221959,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nLi,nF,True,0.6429190397422573,1,0,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nLi,nCa,False,0.6060442108627824,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nLi,nCl,True,0.5684022732376653,1,0,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nF,nTa,True,0.47530921235393514,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nCl,nTa,True,0.4132865268213294,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nF,nCa,False,0.36418810145606517,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nCl,nCa,False,0.320937759838324,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nCa,nTa,False,0.24741391374976668,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nLi,nBr,False,0.16206921587815062,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nBr,nCa,False,0.1608945427838937,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nBr,nTa,False,0.06238350777681621,0,0,2,0,2.0,1.0,1.0,0,,,,inconclusive
+nCl,nBr,False,0.03998753362023988,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
+nF,nBr,False,0.02894632871299815,0,1,1,0,1.0,1.0,1.0,0,,,,inconclusive
