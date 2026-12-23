@@ -1,21 +1,16 @@
-# Pablo: July 11, 2025
-# This script
 # The core of the script is to map each material to a []*15 list of 1 or 0. This allows to use a mask over the full matrix, to select only the elements that belong to the PhaseDiagram of interest.
 # Returns:
 #   perfect_match_datas_ids-for_PD.json: Exact index of 10100mats whose energy_above_hull will be extracted from one of the 2450 PhaseDiagram
 #   indexes_MP_datas-for_PD_3501.json: Indexes of all elements (MP and 10100mats) that will be needed to construct of the 2450 PhaseDiagram
-# Allows to create 2450 PhaseDiagrams needed for Phase2
+# Allows to create the 2450 PhaseDiagrams needed for the 10100 materials
 
-# Note: Possible improvement: for the same MP entry (example: Li2, Li28), only use the lowest energy one.
-# One could post-process the entries after their set-up.
-# However, need to be wary if MLIP and DFT give different conclusions.
+"""Stage 4 - map each material to the 2450 chemical systems whose phase diagram it belongs to (index lists used by step 5)."""
 
-##########################################################################
 from monty.serialization import dumpfn, loadfn
 from itertools import combinations, product, chain
 import numpy as np
 import os
-##########################################################################
+
 metals = ['Ca','Y','Ti','Zr','Ta','Zn','Al','In','Si','Bi']
 oxyhalides = ['F','Cl','Br','I','O']
 all_elements = ['Li'] + metals + oxyhalides
@@ -23,11 +18,11 @@ def element_mapping(list_elements,mapping_reference,mapping_true_false=(1,0)):
     # Map each element to 1 if present and 0 if not
     tru,fal = mapping_true_false
     return [tru if el in list_elements else fal for el in mapping_reference]
-##########################################################################
-main_directory = os.path.join('/gpfs/groups/gc098/yx0194/Python/PhaseII_10100mats')
+
+main_directory = os.path.join('Test')
 current_directory = os.path.join(main_directory,'ML_PHASE_DIAGRAM_step4')
 ML_directory = os.path.join(current_directory,'FULL_ML')
-##########################################################################
+
 # Load 10100 materials entries
 datas_entries = loadfn(os.path.join(current_directory,'entries-10100mats-ML_energies.json'))
 # Load needed MP entries
@@ -42,7 +37,7 @@ mapped_datas_entries_compositions = np.array([element_mapping([str(i.name) for i
 all_types = []
 for r_halide in range(1,3):
     for r_metal in range(1,4):
-    
+
         metal_list = list(combinations(metals,r=r_metal))
         if r_halide == 1:
             halide_list = list(combinations(oxyhalides[:-1],r=r_halide))
@@ -68,9 +63,9 @@ indexes_MP_datas = [(None,None)]*len(invert_mapped_all_types)
 # Loop over the inverse filters
 for mapped_id in range(len(invert_mapped_all_types)):
     mapped = invert_mapped_all_types[mapped_id]
-    # Find indexes in MP materials where all elements of a MP mat belong to the wanted chemical space 
+    # Find indexes in MP materials where all elements of a MP mat belong to the wanted chemical space
     indexes_MP = np.where(np.sum(mapped_mp_entries_compositions * mapped,axis=1) == 0)[0]
-    # Find indexes in 10100 materials where all elements of a material belong to the wanted chemical space 
+    # Find indexes in 10100 materials where all elements of a material belong to the wanted chemical space
     indexes_datas = np.where(np.sum(mapped_datas_entries_compositions * mapped,axis=1) == 0)[0]
     if len(indexes_datas) == 0:
         # No need to calculate this PhaseDiagram
@@ -83,4 +78,7 @@ for mapped_id in range(len(invert_mapped_all_types)):
 dumpfn(perfect_match_datas_ids,os.path.join(current_directory,'perfect_match_datas_ids-for_PD.json'))
 # Index of all elements (MP and 10100mats) that will be needed to construct of the 2450 PhaseDiagram
 dumpfn(indexes_MP_datas,os.path.join(current_directory,f'indexes_MP_datas-for_PD_{len(mp_entries)}.json'))
+
+
+
 

@@ -1,2 +1,0 @@
-model_a,model_b,group_1,group_2,n_swapped,shap_corr,shap_concordance,shap_std_a,shap_std_b,logit_diff_std
-95,315,nCl,nF,1,0.9948707635838451,0.9945323155783095,2.798513986356406,2.72645069517352,0.13175358351294955

@@ -1,3 +1,0 @@
-model_index,loo_accuracy,loo_log_loss,loo_brier,boot_rank_median,boot_rank_2.5%,boot_rank_97.5%,p_best,features
-315,0.9375,0.19595215142714625,0.0558480563051541,0.0,0.0,1.0,0.96,"nLi, nCl, nBr, nCa, nTa"
-95,0.9375,0.19825257380780534,0.05626208182515257,1.0,0.0,1.0,0.04,"nLi, nF, nBr, nCa, nTa"

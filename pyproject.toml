@@ -1,0 +1,28 @@
+# Project metadata and tool configuration. This repository is a set of scripts, not an installable package:
+# install the dependencies with `pip install -r requirements.txt` (see README.md).
+
+[project]
+name = "high-throughput-halide-sse-screening"
+version = "1.0.0"
+description = "Code companion of the article on the high-throughput screening of halide solid-state electrolytes with machine-learned interatomic potentials."
+readme = "README.md"
+# Minimum implied by the syntax used (dict union operator, PEP 584); the effective minimum depends on the installed dependencies.
+requires-python = ">=3.9"
+authors = [
+    { name = "Pablo Roseiro" },
+    { name = "Nicolas Gastellu" },
+    { name = "Sonia Yousfi" },
+    { name = "Pierre-Luc Carrier" },
+    { name = "Yasmine Benabed" },
+]
+# Dependencies are listed, unpinned, in requirements.txt.
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.ruff]
+line-length = 119
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

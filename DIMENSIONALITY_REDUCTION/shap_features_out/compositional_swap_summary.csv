@@ -1,2 +1,0 @@
-group_1,group_2,n_swapped,n_pairs,shap_corr_median,frac_positive_corr,shap_concordance_median,shap_std_mean,logit_diff_std_mean
-nCl,nF,1,1,0.9948707635838451,1.0,0.9945323155783095,2.798513986356406,0.13175358351294955
